@@ -1,0 +1,436 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f0f4f2;
+  color: #26352d;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Header */
+
+.header {
+  background: linear-gradient(
+    135deg,
+    #14532d,
+    #16805c
+  );
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.header h1 {
+  font-size: 36px;
+  margin: 0 0 10px;
+}
+
+.header p {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Main layout */
+
+.container {
+  max-width: 1000px;
+  margin: 25px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  color: #14532d;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.total-count {
+  color: #16805c;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Travel entry form */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: bold;
+  font-size: 15px;
+  color: #374151;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #cbd5d1;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 15px;
+  background-color: white;
+  color: #26352d;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #16805c;
+  outline-offset: 1px;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Buttons */
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid #14532d;
+  outline-offset: 3px;
+}
+
+.save-button {
+  background-color: #16805c;
+  color: white;
+  margin-top: 8px;
+}
+
+.save-button:hover {
+  background-color: #126447;
+}
+
+.cancel-button {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+/* GPS location */
+
+.gps-button {
+  width: 100%;
+  background-color: #2563eb;
+  color: white;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.gps-button:hover {
+  background-color: #1d4ed8;
+}
+
+button:disabled {
+  background-color: #94a3b8;
+  color: white;
+  cursor: not-allowed;
+}
+
+.gps-status {
+  background-color: #eff6ff;
+  color: #1e40af;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Search and filters */
+
+.filter-panel {
+  background-color: #f1f7f3;
+  padding: 18px;
+  border: 1px solid #dbe8df;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.search-input {
+  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.clear-button {
+  width: 100%;
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.clear-button:hover,
+.cancel-button:hover {
+  background-color: #d1d5db;
+}
+
+.result-count {
+  color: #6b7280;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* Travel memories */
+
+.travel-entry {
+  background-color: #f1f7f3;
+  border-left: 5px solid #16805c;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 18px;
+  overflow-wrap: anywhere;
+}
+
+.travel-entry h3 {
+  color: #14532d;
+  font-size: 21px;
+  margin-top: 0;
+}
+
+.travel-entry p {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+.description {
+  white-space: pre-wrap;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.edit-button {
+  background-color: #16805c;
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: #126447;
+}
+
+.delete-button {
+  background-color: #dc2626;
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #b91c1c;
+}
+
+.empty-message {
+  text-align: center;
+  color: #6b7280;
+  padding: 25px 10px;
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  color: #6b7280;
+  padding: 20px;
+  font-size: 14px;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 600px) {
+
+  .header {
+    padding: 25px 15px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .container {
+    padding: 0 12px;
+    margin-top: 15px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card h2 {
+    font-size: 21px;
+  }
+
+  .filter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .entry-actions button {
+    flex: 1;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+}
+/* Camera and photo section */
+
+.photo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background-color: #f1f7f3;
+  border: 1px solid #dbe8df;
+  border-radius: 10px;
+}
+
+.camera-button {
+  width: 100%;
+  background-color: #2563eb;
+  color: white;
+}
+
+.camera-button:hover {
+  background-color: #1d4ed8;
+}
+
+.camera-preview video {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  background-color: #111827;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.camera-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.camera-actions button {
+  flex: 1;
+}
+
+.capture-button {
+  background-color: #16805c;
+  color: white;
+}
+
+.close-camera-button {
+  background-color: #64748b;
+  color: white;
+}
+
+.upload-label {
+  display: block;
+  padding: 12px;
+  background-color: #e5e7eb;
+  border-radius: 7px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-label input {
+  display: block;
+  margin-top: 10px;
+}
+
+.photo-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.photo-preview img,
+.entry-photo {
+  display: block;
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.remove-photo-button {
+  background-color: #dc2626;
+  color: white;
+}
+
+.camera-status {
+  background-color: #eff6ff;
+  color: #1e40af;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .photo-section {
+    padding: 12px;
+  }
+
+  .camera-actions {
+    flex-direction: column;
+  }
+}
