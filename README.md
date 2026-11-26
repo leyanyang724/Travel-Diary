@@ -2,53 +2,42 @@
 
 ## Project Overview
 
-Travel Diary is a Progressive Web Application (PWA) developed for COMP10013 Coursework 1. It allows users to record their travel experiences, save photos and record their current location.
+Travel Diary is a Progressive Web App (PWA) developed using React and Vite for COMP10013 Coursework 1.
 
-The application is designed to provide a simple and user-friendly way to manage travel memories on desktop and mobile devices.
+The application allows users to record travel experiences, capture photos and save their current location. It can be installed on a mobile device and supports offline access.
 
 ## Main Features
 
-- Create new travel entries.
-- View saved travel memories.
-- Edit existing travel entries.
-- Delete unwanted travel entries.
-- Search entries by title or location.
-- Sort entries by travel date.
-- Filter entries by date.
-- Get the current location using GPS.
-- Take photos using the device camera.
-- Upload photos from the device.
-- Preview and remove photos.
-- Save travel records and photos locally.
-- Access the application offline.
-- Install the application as a PWA.
-
-## Device APIs
-
-### Geolocation API
-
-The Geolocation API allows users to obtain their current latitude and longitude. The location information can be added to a travel entry.
-
-### Camera API
-
-The MediaDevices API allows users to access the device camera, preview the camera stream and capture photos for their travel entries.
-
-Both features require permission from the user.
+- Create, view, edit and delete travel entries.
+- Obtain the current location using the Geolocation API.
+- Capture photos using the device camera.
+- Upload, preview and remove photos.
+- Search travel memories by title or location.
+- Sort and filter entries by date.
+- Display the total number of entries and entries with photos.
+- Store travel information using LocalStorage.
+- Store photos using IndexedDB.
+- Support mobile installation and offline access.
+- Responsive design for mobile and desktop devices.
 
 ## Technologies Used
 
 - React
 - JavaScript
-- HTML5
-- CSS3
+- HTML and CSS
 - Vite
+- Geolocation API
+- MediaDevices API
 - LocalStorage
 - IndexedDB
 - Service Worker
-- Web App Manifest
-- Git and GitHub
+- Vite PWA Plugin
+- GitHub
+- Vercel
 
-## Installation
+## Installation and Local Development
+
+Node.js and npm are required to run the project locally.
 
 Clone the repository:
 
@@ -62,7 +51,7 @@ Open the project folder:
 cd Travel-Diary
 ```
 
-Install the required dependencies:
+Install the dependencies:
 
 ```bash
 npm install
@@ -84,68 +73,41 @@ Build the application:
 npm run build
 ```
 
-Preview the production version:
+Preview the production build:
 
 ```bash
 npm run preview
 ```
 
-Open:
-
-http://localhost:4173/
-
 ## How to Use
 
-1. Enter a trip title.
-2. Enter a location or use the current location button.
-3. Select the travel date.
-4. Write a description of the travel experience.
-5. Take or upload a photo if required.
-6. Click Save Entry.
-7. View the saved entry in My Travel Memories.
-8. Use the Edit or Delete button to manage existing entries.
-9. Use the search and filter options to find specific entries.
+1. Open the Travel Diary application.
+2. Enter a trip title, location, date and description.
+3. Use the location button to obtain current coordinates.
+4. Capture or upload a photo if required.
+5. Click Save Entry.
+6. View, search, edit or delete saved travel entries.
 
-## PWA Installation
+## Mobile Installation
 
-The application can be installed through a compatible web browser.
+1. Open the deployed application in Safari on an iPhone.
+2. Tap the Share button.
+3. Select Add to Home Screen.
+4. Open Travel Diary from the home screen.
 
-Open the production version of the application and select the install option in the browser.
-
-Once installed, Travel Diary can be opened in a separate application window.
+Camera and location features require device permissions.
 
 ## Offline Support
 
-The application uses a service worker to cache essential application files.
+The application uses a Service Worker and Workbox to cache application files. After an initial successful online load and caching, saved travel memories can be accessed offline.
 
-After the initial online visit, users can access cached application resources and manage locally stored travel entries without an internet connection.
+Travel information and photos are stored locally on the user's device. Data is not synchronised between different devices.
 
-## Data Storage
+## Live Application
 
-Travel entry information is stored locally using LocalStorage.
+https://travel-diary-chi-two.vercel.app/
 
-Photos are stored using IndexedDB.
-
-This allows users to keep their travel memories after refreshing or closing the application.
-
-## Limitations
-
-- Camera and location features require user permission.
-- Device API support may vary between browsers.
-- Location accuracy depends on the device and environment.
-- Data is stored locally and is not synchronised between devices.
-- Clearing browser storage may remove saved travel memories.
-- Mobile installation and compatibility require further device testing.
-
-## Future Improvements
-
-- Cloud-based data storage.
-- Interactive travel maps.
-- User accounts and authentication.
-- Multiple photos for each travel entry.
-- Export and backup functionality.
-
-## Module Information
+## Coursework Information
 
 Module: COMP10013
 
