@@ -1,9 +1,20 @@
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  min-height: 100%;
+  background-color: #f0f4f2;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(15px + env(safe-area-inset-top, 0px));
+}
+
 body {
   margin: 0;
+  width: 100%;
+  min-height: 100vh;
   font-family: Arial, Helvetica, sans-serif;
   background-color: #f0f4f2;
   color: #26352d;
@@ -20,19 +31,16 @@ body {
 .app {
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Header */
 
 .header {
-  background: linear-gradient(
-    135deg,
-    #14532d,
-    #16805c
-  );
+  background: linear-gradient(135deg, #14532d, #16805c);
   color: white;
   text-align: center;
-  padding: 35px 20px;
+  padding: calc(35px + env(safe-area-inset-top, 0px)) 20px 35px;
 }
 
 .header h1 {
@@ -43,17 +51,21 @@ body {
 .header p {
   margin: 0;
   font-size: 16px;
+  line-height: 1.5;
 }
 
 /* Main layout */
 
 .container {
+  width: 100%;
   max-width: 1000px;
   margin: 25px auto;
   padding: 0 20px;
 }
 
 .card {
+  width: 100%;
+  min-width: 0;
   background-color: white;
   padding: 25px;
   margin-bottom: 25px;
@@ -80,6 +92,8 @@ form {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 label {
@@ -91,8 +105,11 @@ label {
 input,
 textarea,
 select {
+  display: block;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
+  min-height: 44px;
   padding: 12px;
   border: 1px solid #cbd5d1;
   border-radius: 7px;
@@ -100,6 +117,30 @@ select {
   font-size: 15px;
   background-color: white;
   color: #26352d;
+}
+
+/* iOS date input */
+
+input[type="date"] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  min-height: 1.2em;
+  text-align: left;
+}
+
+input[type="file"] {
+  max-width: 100%;
+  min-width: 0;
+  font-size: 14px;
 }
 
 input:focus,
@@ -117,6 +158,8 @@ textarea {
 /* Buttons */
 
 button {
+  max-width: 100%;
+  min-height: 44px;
   border: none;
   border-radius: 7px;
   padding: 12px 18px;
@@ -124,6 +167,8 @@ button {
   font-weight: bold;
   cursor: pointer;
   font-family: inherit;
+  touch-action: manipulation;
+  overflow-wrap: anywhere;
 }
 
 button:focus-visible {
@@ -163,12 +208,6 @@ button:focus-visible {
   background-color: #1d4ed8;
 }
 
-button:disabled {
-  background-color: #94a3b8;
-  color: white;
-  cursor: not-allowed;
-}
-
 .gps-status {
   background-color: #eff6ff;
   color: #1e40af;
@@ -182,6 +221,8 @@ button:disabled {
 /* Search and filters */
 
 .filter-panel {
+  width: 100%;
+  min-width: 0;
   background-color: #f1f7f3;
   padding: 18px;
   border: 1px solid #dbe8df;
@@ -196,7 +237,7 @@ button:disabled {
 
 .filter-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 15px;
   margin-bottom: 15px;
 }
@@ -228,6 +269,8 @@ button:disabled {
 /* Travel memories */
 
 .travel-entry {
+  width: 100%;
+  min-width: 0;
   background-color: #f1f7f3;
   border-left: 5px solid #16805c;
   border-radius: 8px;
@@ -257,6 +300,10 @@ button:disabled {
   margin-top: 15px;
 }
 
+.entry-actions button {
+  min-width: 0;
+}
+
 .edit-button {
   background-color: #16805c;
   color: white;
@@ -281,61 +328,14 @@ button:disabled {
   padding: 25px 10px;
 }
 
-/* Footer */
-
-.footer {
-  text-align: center;
-  color: #6b7280;
-  padding: 20px;
-  font-size: 14px;
-}
-
-/* Mobile responsive design */
-
-@media (max-width: 600px) {
-
-  .header {
-    padding: 25px 15px;
-  }
-
-  .header h1 {
-    font-size: 28px;
-  }
-
-  .container {
-    padding: 0 12px;
-    margin-top: 15px;
-  }
-
-  .card {
-    padding: 18px;
-  }
-
-  .card h2 {
-    font-size: 21px;
-  }
-
-  .filter-row {
-    grid-template-columns: 1fr;
-  }
-
-  .entry-actions button {
-    flex: 1;
-  }
-
-  input,
-  textarea,
-  select {
-    font-size: 16px;
-  }
-
-}
 /* Camera and photo section */
 
 .photo-section {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
   padding: 18px;
   background-color: #f1f7f3;
   border: 1px solid #dbe8df;
@@ -352,9 +352,15 @@ button:disabled {
   background-color: #1d4ed8;
 }
 
+.camera-preview {
+  width: 100%;
+  min-width: 0;
+}
+
 .camera-preview video {
   display: block;
   width: 100%;
+  max-width: 100%;
   max-height: 400px;
   background-color: #111827;
   border-radius: 8px;
@@ -369,11 +375,16 @@ button:disabled {
 
 .camera-actions button {
   flex: 1;
+  min-width: 0;
 }
 
 .capture-button {
   background-color: #16805c;
   color: white;
+}
+
+.capture-button:hover {
+  background-color: #126447;
 }
 
 .close-camera-button {
@@ -383,6 +394,8 @@ button:disabled {
 
 .upload-label {
   display: block;
+  width: 100%;
+  min-width: 0;
   padding: 12px;
   background-color: #e5e7eb;
   border-radius: 7px;
@@ -399,20 +412,32 @@ button:disabled {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .photo-preview img,
 .entry-photo {
   display: block;
   width: 100%;
+  max-width: 100%;
   max-height: 400px;
+  height: auto;
   object-fit: contain;
   border-radius: 8px;
+}
+
+.entry-photo {
+  margin: 12px auto;
 }
 
 .remove-photo-button {
   background-color: #dc2626;
   color: white;
+}
+
+.remove-photo-button:hover {
+  background-color: #b91c1c;
 }
 
 .camera-status {
@@ -425,12 +450,131 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+/* Disabled buttons */
+
+button:disabled,
+button:disabled:hover {
+  background-color: #94a3b8;
+  color: white;
+  cursor: not-allowed;
+}
+
+/* Footer */
+
+.footer {
+  text-align: center;
+  color: #6b7280;
+  padding: 20px 15px;
+  padding-bottom: calc(25px + env(safe-area-inset-bottom, 0px));
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Mobile responsive design */
+
 @media (max-width: 600px) {
+
+  .header {
+    padding-top: calc(25px + env(safe-area-inset-top, 0px));
+    padding-right: 15px;
+    padding-bottom: 25px;
+    padding-left: 15px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .header p {
+    font-size: 15px;
+  }
+
+  .container {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+
+  .card {
+    padding: 18px;
+    margin-bottom: 20px;
+  }
+
+  .card h2 {
+    font-size: 21px;
+  }
+
+  .filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filter-panel {
+    padding: 14px;
+  }
+
+  .entry-actions button {
+    flex: 1;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  button {
+    min-height: 48px;
+  }
+
   .photo-section {
     padding: 12px;
   }
 
   .camera-actions {
     flex-direction: column;
+  }
+
+  .travel-entry {
+    padding: 15px;
+  }
+
+  .travel-entry h3 {
+    font-size: 20px;
+  }
+
+  .photo-preview img,
+  .entry-photo {
+    max-height: 350px;
+  }
+
+  .camera-preview video {
+    max-height: 350px;
+  }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 360px) {
+
+  .container {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .header h1 {
+    font-size: 25px;
+  }
+
+  .travel-entry {
+    padding: 12px;
+  }
+
+  button {
+    padding: 12px;
   }
 }
